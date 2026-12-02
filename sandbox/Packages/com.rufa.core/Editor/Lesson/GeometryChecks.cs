@@ -109,6 +109,7 @@ namespace Rufa.Editor
         /// <summary>The file of a lesson's measures, from the template of its folder (L08, L07, or else lesson 6's). Returns the full path.</summary>
         public static string CreateMeasures(string path) => LevelChecks.FromTemplate(path, Path.GetFileName(Path.GetDirectoryName(path)) switch
         {
+            "L09" => TextureChecks.MeasuresTemplate,
             "L08" => LightingChecks.MeasuresTemplate,
             "L07" => DrawCallChecks.MeasuresTemplate,
             _ => MeasuresTemplate,

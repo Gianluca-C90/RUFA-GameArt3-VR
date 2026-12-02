@@ -135,3 +135,34 @@ In `Faro/`, decimated in Blender to a few thousand triangles each; all keep thei
 | binder_notebook | [Binder Notebook](https://polyhaven.com/a/binder_notebook), DaDrood | CC0 |
 
 `scaffale.fbx`, the shelf of the lab, is made for the course: a 1.2 x 0.35 x 1.8 m wooden shelf of plain boxes, whose second UV map, the one for the light, has its four boards stacked on top of each other.
+
+## The alley (lesson 9)
+
+In `Vicolo/`, decimated in Blender to at most 12,000 triangles each; all keep their real-world size. Their textures are in the sample `Lezione 09 - Texture`. Where Poly Haven puts two versions of a model side by side, the alley keeps one: the rusty can, the aged hydrant, the shop shutter with graffiti, the plain window shutters. The modular kits are put together from their own pieces: the fire escape on two levels, a 5 m run of chain-link fence with its gate, a downpipe with its gutter, a straight air duct with its fan.
+
+| Model | Source and author | Licence |
+|---|---|---|
+| street_lamp_01 | [Street Lamp 01](https://polyhaven.com/a/street_lamp_01), Josh Dean | CC0 |
+| metal_trash_can | [Metal Trash Can](https://polyhaven.com/a/metal_trash_can), GurJas Studios | CC0 |
+| fire_hydrant | [Fire Hydrant](https://polyhaven.com/a/fire_hydrant), Gonçalo Felício | CC0 |
+| water_manhole_cover | [Water Manhole Cover](https://polyhaven.com/a/water_manhole_cover), Raunox | CC0 |
+| security_camera_01 | [Security Camera 01](https://polyhaven.com/a/security_camera_01), Alexander Otterbeck, Yann Kervran | CC0 |
+| rollershutter_door | [Rollershutter Door](https://polyhaven.com/a/rollershutter_door), MP | CC0 |
+| street_rat | [Street Rat](https://polyhaven.com/a/street_rat), Sean Buckley | CC0 |
+| rollershutter_window_01 | [Rollershutter Window 01](https://polyhaven.com/a/rollershutter_window_01), MP | CC0 |
+| rollershutter_window_02 | [Rollershutter Window 02](https://polyhaven.com/a/rollershutter_window_02), MP | CC0 |
+| utility_box_02 | [Utility Box 02](https://polyhaven.com/a/utility_box_02), James Ray Cock | CC0 |
+| boombox | [Boombox](https://polyhaven.com/a/boombox), Thomas Paul Mouilleron | CC0 |
+| old_tyre | [Old Tyre](https://polyhaven.com/a/old_tyre), MP | CC0 |
+| rusted_wheel_rim_01 | [Rusted Wheel Rim 01](https://polyhaven.com/a/rusted_wheel_rim_01), John Hutcheson | CC0 |
+| spray_paint_bottles_02 | [Spray Paint Bottles 02](https://polyhaven.com/a/spray_paint_bottles_02), Riley Queen | CC0 |
+| large_iron_gate | [Large Iron Gate](https://polyhaven.com/a/large_iron_gate), Josh Dean | CC0 |
+| modular_chainlink_fence | [Modular Chainlink Fence](https://polyhaven.com/a/modular_chainlink_fence), James Ray Cock, Amal Kumar | CC0 |
+| concrete_road_barrier | [Concrete Road Barrier](https://polyhaven.com/a/concrete_road_barrier), Amal Kumar | CC0 |
+| covered_car | [Covered Car](https://polyhaven.com/a/covered_car), MP | CC0 |
+| large_castle_door | [Large Castle Door](https://polyhaven.com/a/large_castle_door), Tina | CC0 |
+| modular_fire_escape | [Modular Fire Escape](https://polyhaven.com/a/modular_fire_escape), Juniix | CC0 |
+| modular_metal_gutter | [Modular Metal Gutter](https://polyhaven.com/a/modular_metal_gutter), Maxim Domnin | CC0 |
+| modular_airduct_circular_01 | [Modular Airduct Circular 01](https://polyhaven.com/a/modular_airduct_circular_01), Riley Queen | CC0 |
+| security_light | [Security Light](https://polyhaven.com/a/security_light), Maximilian Schuster | CC0 |
+| street_lamp_02 | [Street Lamp 02](https://polyhaven.com/a/street_lamp_02), Josh Dean | CC0 |

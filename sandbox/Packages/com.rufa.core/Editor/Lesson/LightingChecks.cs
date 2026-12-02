@@ -127,14 +127,24 @@ namespace Rufa.Editor
             return meshes.Length > 0 && meshes.All(m => m.HasVertexAttribute(VertexAttribute.TexCoord1) && Overlap(m) <= 0.005f);
         }
 
-        const int Grid = 512;
+        internal const int Grid = 512;
 
         // The share of the cells covered by the second UV set that more than one triangle covers; 1 when a UV is out of the square.
         static float Overlap(Mesh mesh)
         {
+            var (covered, twice) = Cells(mesh, 1);
+            return covered > 0 ? twice / (float)covered : 1f;
+        }
+
+        /// <summary>
+        /// The cells of a 512 x 512 grid over the 0-1 square that the triangles of a UV set cover, and those covered more than once;
+        /// covered is -1 when the set is missing or a UV is out of the square.
+        /// </summary>
+        internal static (int covered, int twice) Cells(Mesh mesh, int channel)
+        {
             var uv = new List<Vector2>();
-            mesh.GetUVs(1, uv);
-            if (uv.Count == 0 || uv.Any(p => p.x < -0.001f || p.y < -0.001f || p.x > 1.001f || p.y > 1.001f)) return 1f;
+            mesh.GetUVs(channel, uv);
+            if (uv.Count == 0 || uv.Any(p => p.x < -0.001f || p.y < -0.001f || p.x > 1.001f || p.y > 1.001f)) return (-1, 0);
             var cover = new byte[Grid * Grid];
             int covered = 0, twice = 0;
             var t = mesh.triangles;
@@ -156,7 +166,7 @@ namespace Rufa.Editor
                         else if (n == 2) twice++;
                     }
             }
-            return covered == 0 ? 1f : twice / (float)covered;
+            return (covered, twice);
         }
 
         static float Cross(Vector2 u, Vector2 v) => u.x * v.y - u.y * v.x;

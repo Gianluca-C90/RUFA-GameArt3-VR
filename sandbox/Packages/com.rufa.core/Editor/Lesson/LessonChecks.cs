@@ -112,6 +112,14 @@ namespace Rufa.Editor
             ["luce-viva"] = a => !EditorApplication.isPlaying && LightingChecks.LiveLight(a[0]),
             ["lightmap-al-massimo"] = a => !EditorApplication.isPlaying && LightingChecks.LightmapsAtMost(Number(a[0]), a[1]),
             ["uv-luce"] = a => LightingChecks.HandMadeLightmapUvs(a[0]),
+            // The alley: textures cured by their import settings, without deleting, moving or swapping anything.
+            ["texture-compresse"] = a => !EditorApplication.isPlaying && TextureChecks.Compressed(a[0]),
+            ["mipmap-accese"] = a => !EditorApplication.isPlaying && TextureChecks.Mipmapped(a[0]),
+            ["normal-map-giuste"] = a => !EditorApplication.isPlaying && TextureChecks.NormalMapsRight(a[0]),
+            ["densita"] = a => !EditorApplication.isPlaying && TextureChecks.DensityWithin(a[0], Number(a[1]), Number(a[2])),
+            ["copertura"] = a => !EditorApplication.isPlaying && TextureChecks.Coverage(a[0]),
+            ["texture-al-massimo"] = a => !EditorApplication.isPlaying && TextureChecks.TexturesAtMost(Number(a[0]), a.Skip(1).ToArray()),
+            ["uv-piene"] = a => TextureChecks.FullUvs(a[0], Number(a[1])),
             // The sky and the fog of the Lighting window: a panorama takes its depth from both
             ["panorama"] = a => !EditorApplication.isPlaying && RenderSettings.skybox != null && RenderSettings.skybox.name == a[0]
                                 && RenderSettings.fog && RenderSettings.fogMode == FogMode.Linear && RenderSettings.fogEndDistance >= Number(a[1]),
