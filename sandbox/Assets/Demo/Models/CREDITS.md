@@ -166,3 +166,27 @@ In `Vicolo/`, decimated in Blender to at most 12,000 triangles each; all keep th
 | modular_airduct_circular_01 | [Modular Airduct Circular 01](https://polyhaven.com/a/modular_airduct_circular_01), Riley Queen | CC0 |
 | security_light | [Security Light](https://polyhaven.com/a/security_light), Maximilian Schuster | CC0 |
 | street_lamp_02 | [Street Lamp 02](https://polyhaven.com/a/street_lamp_02), Josh Dean | CC0 |
+
+## The living room (lesson 10)
+
+In `Salotto/`, decimated in Blender to at most 6,000 triangles each; all keep their real-world size. The screens of the two TVs have a material slot of their own, `Schermo`, whose UVs fill the whole square, so that an image or a RenderTexture covers the screen.
+
+| Model | Source and author | Licence |
+|---|---|---|
+| Television_01 | [Television 01](https://polyhaven.com/a/Television_01), Gabriel Radić | CC0 |
+| television_02 | [Television 02](https://polyhaven.com/a/television_02), Benny Weimer | CC0 |
+| ClassicConsole_01 | [Classic Console 01](https://polyhaven.com/a/ClassicConsole_01), Kirill Sannikov | CC0 |
+| gaming_console | [Gaming Console](https://polyhaven.com/a/gaming_console), Sean Buckley | CC0 |
+| gamepad | [Gamepad](https://polyhaven.com/a/gamepad), Josh Dean | CC0 |
+| Sofa_01 | [Sofa 01](https://polyhaven.com/a/Sofa_01), Kirill Sannikov | CC0 |
+| CoffeeTable_01 | [Coffee Table 01](https://polyhaven.com/a/CoffeeTable_01), Fernando Quinn | CC0 |
+| ArmChair_01 | [Arm Chair 01](https://polyhaven.com/a/ArmChair_01), Kirill Sannikov | CC0 |
+| potted_plant_02 | [Potted Plant 02](https://polyhaven.com/a/potted_plant_02), Rico Cilliers | CC0 |
+| wall_clock | [Wall Clock](https://polyhaven.com/a/wall_clock), PierreB3D | CC0 |
+| desk_lamp_arm_01 | [Desk Lamp Arm 01](https://polyhaven.com/a/desk_lamp_arm_01), Yann Kervran, Kuutti Siitonen | CC0 |
+| Shelf_01 | [Shelf 01](https://polyhaven.com/a/Shelf_01), Gabriel Radić | CC0 |
+| book_encyclopedia_set_01 | [Book Encyclopedia Set 01](https://polyhaven.com/a/book_encyclopedia_set_01), John Malcolm | CC0 |
+| ornate_mirror_01 | [Ornate Mirror 01](https://polyhaven.com/a/ornate_mirror_01), James Ray Cock | CC0 |
+| WoodenTable_01 | [Wooden Table 01](https://polyhaven.com/a/WoodenTable_01), Ethan Place | CC0 |
+| SchoolChair_01 | [School Chair 01](https://polyhaven.com/a/SchoolChair_01), Ethan Place | CC0 |
+| vintage_radio_transceiver | [Vintage Radio Transceiver](https://polyhaven.com/a/vintage_radio_transceiver), Mateusz Sadek | CC0 |

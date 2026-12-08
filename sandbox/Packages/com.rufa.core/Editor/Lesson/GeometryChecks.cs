@@ -81,34 +81,44 @@ namespace Rufa.Editor
             ProfilingChecks.AllOn(root.transform) && root.TryGetComponent(out EnvironmentSnapshot snapshot) && snapshot.Changes().Count == 0;
 
         /// <summary>
-        /// Draws the named camera of the open scene into a 1920 x 1080 JPG at the path, from the repository: the photo of a
-        /// room before and after its cure. The camera is left as it was.
+        /// Draws the named camera of the open scene into a JPG at the path, from the repository: the photo of a room before and
+        /// after its cure, 1920 x 1080, or the still of a live screen, as big as the camera's own Render Texture. With a quality
+        /// level (lesson 10: "Mobile"), the photo is what the headset draws. A photo inside Assets is imported. The camera is left as it was.
         /// </summary>
-        public static void Photo(string cameraName, string path)
+        public static void Photo(string cameraName, string path, string quality = null)
         {
             var camera = Object.FindObjectsByType<Camera>(FindObjectsInactive.Include, FindObjectsSortMode.None).FirstOrDefault(c => c.name == cameraName);
             if (camera == null) { Debug.LogError($"RUFA: no camera named '{cameraName}' in the open scene."); return; }
-            var target = RenderTexture.GetTemporary(1920, 1080, 24);
+            int level = QualitySettings.GetQualityLevel();
+            // only the pipeline asset changes: the editor's own buffers (antialiasing, back buffers) stay as they are
+            if (quality != null) QualitySettings.SetQualityLevel(System.Array.IndexOf(QualitySettings.names, quality), false);
+            // The screens of the room show what their own cameras draw: those draw first, as in every frame of the game.
+            foreach (var live in Object.FindObjectsByType<Camera>(FindObjectsSortMode.None).Where(c => c != camera && c.isActiveAndEnabled && c.targetTexture != null)) live.Render();
             var previous = camera.targetTexture;
+            int width = previous != null ? previous.width : 1920, height = previous != null ? previous.height : 1080;
+            var target = RenderTexture.GetTemporary(width, height, 24);
             camera.targetTexture = target;
             camera.Render();
             camera.targetTexture = previous;
+            if (quality != null) QualitySettings.SetQualityLevel(level, false);
             var active = RenderTexture.active;
             RenderTexture.active = target;
-            var image = new Texture2D(1920, 1080, TextureFormat.RGB24, false);
-            image.ReadPixels(new Rect(0, 0, 1920, 1080), 0, 0);
+            var image = new Texture2D(width, height, TextureFormat.RGB24, false);
+            image.ReadPixels(new Rect(0, 0, width, height), 0, 0);
             RenderTexture.active = active;
             RenderTexture.ReleaseTemporary(target);
-            var full = Path.Combine(LevelChecks.Repository, path);   // an absolute path stays as it is
+            var full = Path.GetFullPath(Path.Combine(LevelChecks.Repository, path));   // an absolute path stays as it is
             Directory.CreateDirectory(Path.GetDirectoryName(full));
             File.WriteAllBytes(full, image.EncodeToJPG(90));
             Object.DestroyImmediate(image);
+            if (full.StartsWith(Path.GetFullPath(Application.dataPath))) AssetDatabase.Refresh();
             Debug.Log($"RUFA: photo of {cameraName} saved in {path}.");
         }
 
-        /// <summary>The file of a lesson's measures, from the template of its folder (L08, L07, or else lesson 6's). Returns the full path.</summary>
+        /// <summary>The file of a lesson's measures, from the template of its folder (L07 to L10, or else lesson 6's). Returns the full path.</summary>
         public static string CreateMeasures(string path) => LevelChecks.FromTemplate(path, Path.GetFileName(Path.GetDirectoryName(path)) switch
         {
+            "L10" => RenderingChecks.MeasuresTemplate,
             "L09" => TextureChecks.MeasuresTemplate,
             "L08" => LightingChecks.MeasuresTemplate,
             "L07" => DrawCallChecks.MeasuresTemplate,

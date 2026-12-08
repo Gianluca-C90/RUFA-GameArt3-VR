@@ -120,6 +120,15 @@ namespace Rufa.Editor
             ["copertura"] = a => !EditorApplication.isPlaying && TextureChecks.Coverage(a[0]),
             ["texture-al-massimo"] = a => !EditorApplication.isPlaying && TextureChecks.TexturesAtMost(Number(a[0]), a.Skip(1).ToArray()),
             ["uv-piene"] = a => TextureChecks.FullUvs(a[0], Number(a[1])),
+            // The living room: the headset's URP asset, the look and the live screens cured, the project's OpenXR settings for the headset.
+            ["asset-visore"] = _ => !EditorApplication.isPlaying && RenderingChecks.HeadsetAssetRight(),
+            ["post-spento"] = a => !EditorApplication.isPlaying && RenderingChecks.PostOff(a[0]),
+            ["schermi-fermi"] = a => !EditorApplication.isPlaying && RenderingChecks.ScreensStill(a[0]),
+            ["single-pass"] = _ => !EditorApplication.isPlaying && RenderingChecks.SinglePass(),
+            ["foveated-acceso"] = _ => !EditorApplication.isPlaying && RenderingChecks.FoveatedOn(),
+            ["opzioni-quest"] = _ => !EditorApplication.isPlaying && RenderingChecks.QuestOptions(),
+            ["risoluzione-dinamica"] = _ => !EditorApplication.isPlaying && RenderingChecks.DynamicResolution(),
+            ["occlusione-cotta"] = a => RenderingChecks.OcclusionBaked(a[0]),
             // The sky and the fog of the Lighting window: a panorama takes its depth from both
             ["panorama"] = a => !EditorApplication.isPlaying && RenderSettings.skybox != null && RenderSettings.skybox.name == a[0]
                                 && RenderSettings.fog && RenderSettings.fogMode == FogMode.Linear && RenderSettings.fogEndDistance >= Number(a[1]),
@@ -147,7 +156,7 @@ namespace Rufa.Editor
             ["apri-cartella-benchmark"] = _ => { Directory.CreateDirectory(Application.persistentDataPath); EditorUtility.OpenWithDefaultApp(Application.persistentDataPath); },
             ["scarica-misure"] = a => ProfilingChecks.PullMeasures(a[0], ProfilingChecks.Adb),
             ["crea-report"] = a => EditorUtility.OpenWithDefaultApp(ProfilingChecks.CreateReport(a[0])),
-            ["foto-camera"] = a => GeometryChecks.Photo(a[0], a[1]),
+            ["foto-camera"] = a => GeometryChecks.Photo(a[0], a[1], a.Length > 2 ? a[2] : null),
             ["crea-misure"] = a => EditorUtility.OpenWithDefaultApp(GeometryChecks.CreateMeasures(a[0])),
         };
 
